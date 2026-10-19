@@ -40,7 +40,8 @@ for(const mode of ["light","dark"]){
    assert.ok(cssColor(themeData.h1)>205,"Standalone collection headings are over the dark wallpaper and must remain bright: "+JSON.stringify(themeData));
    assert.ok(mode==="light"?cssColor(themeData.person)<125:cssColor(themeData.person)>205,JSON.stringify(themeData));
    assert.match(themeData.bg,/user-night-desk\.avif/);
-   assert.match(themeData.blur,/blur/);
+   // V6: nearly opaque reading cards should not trigger costly backdrop blur.
+   assert.equal(themeData.blur,"none","Large reading cards should be GPU-friendly");
    assert.ok(themeData.scroll<=3,"horizontal overflow "+themeData.scroll);
    if(!mobile)assert.ok(themeData.attachment.split(",").every(s=>s.trim()==="fixed"),"background layer not fixed: "+themeData.attachment);
    await page.screenshot({path:".astro/e2e/refined-"+name.replace("/","-")+".png",fullPage:true});
